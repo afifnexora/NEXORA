@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXORA AI</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: #212121;
+    color: white;
+    font-family: Arial, sans-serif;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+header {
+    background: #171717;
+    padding: 18px;
+    color: #35d6b0;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+#chat {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px;
+}
+
+.welcome {
+    text-align: center;
+    margin-top: 25vh;
+}
+
+.welcome h1 { color: #35d6b0; }
+
+.message {
+    max-width: 85%;
+    padding: 13px;
+    margin: 12px 0;
+    border-radius: 14px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.user {
+    background: #343541;
+    margin-left: auto;
+}
+
+.bot { background: #303030; }
+
+footer {
+    display: flex;
+    gap: 8px;
+    padding: 14px;
+    background: #171717;
+}
+
+input {
+    flex: 1;
+    min-width: 0;
+    padding: 14px;
+    border: none;
+    outline: none;
+    border-radius: 25px;
+    background: #303030;
+    color: white;
+    font-size: 16px;
+}
+
+button {
+    width: 48px;
+    border: none;
+    border-radius: 50%;
+    background: #35d6b0;
+    font-size: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>✦ NEXORA AI</header>
+
+<div id="chat">
+    <div class="welcome" id="welcome">
+        <h1>Welcome to NEXORA</h1>
+        <p>Your Personal AI Assistant</p>
+        <p>Created by Afif Ahsan</p>
+    </div>
+</div>
+
+<footer>
+    <input id="message" placeholder="Message NEXORA..." />
+    <button onclick="sendMessage()">➤</button>
+</footer>
+
+<script>
+async function sendMessage() {
+    const input = document.getElementById("message");
+    const chat = document.getElementById("chat");
+    const text = input.value.trim();
+
+    if (!text) return;
+
+    document.getElementById("welcome")?.remove();
+
+    const user = document.createElement("div");
+    user.className = "message user";
+    user.textContent = text;
+    chat.appendChild(user);
+
+    input.value = "";
+
+    const bot = document.createElement("div");
+    bot.className = "message bot";
+    bot.textContent = "NEXORA is thinking...";
+    chat.appendChild(bot);
+
+    chat.scrollTop = chat.scrollHeight;
+
+    try {
+        const response = await fetch(
+            "http://127.0.0.1:5000/chat",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ message: text })
+            }
+        );
+
+        const data = await response.json();
+        bot.textContent = data.reply || "No reply received.";
+
+    } catch (error) {
+        bot.textContent = "Connection error! Backend চালু আছে কি না পরীক্ষা করো।";
+    }
+
+    chat.scrollTop = chat.scrollHeight;
+}
+
+document.getElementById("message").addEventListener(
+    "keydown",
+    function(event) {
+        if (event.key === "Enter") sendMessage();
+    }
+);
+</script>
+
+</body>
+</html>
