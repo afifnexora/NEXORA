@@ -1,0 +1,11 @@
+{
+  "name": "NEXORA AI",
+  "short_name": "NEXORA",
+  "description": "Your AI. Your Future.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#080d18",
+  "theme_color": "#080d18"
+}
